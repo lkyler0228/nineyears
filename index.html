@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nine Years of Us — 9th Anniversary Love Letter</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Lora, Playfair Display & Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          colors: {
+            parchment: '#fcf8f2',
+            cream: '#f5ece1',
+            crimson: '#8b2232',
+            crimsonDark: '#5c121e',
+            gold: '#c6a25e',
+            ink: '#2b211f',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ROMANTIC DESK & PARCHMENT ATMOSPHERE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #f3e6da;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(255, 252, 247, 0.92) 0%, transparent 48%),
+        radial-gradient(circle at 82% 82%, rgba(224, 198, 178, 0.65) 0%, transparent 55%),
+        radial-gradient(rgba(95, 70, 56, 0.055) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 20px 20px;
+      color: #2b211f;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Floating Dust Motes & Rose Petals */
+    .ambient-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+    }
+
+    .mote {
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 174, 96, 0.55) 0%, rgba(214, 174, 96, 0) 72%);
+    }
+
+    .petal {
+      border-radius: 65% 35% 65% 35% / 55% 45% 55% 45%;
+      background: linear-gradient(135deg, rgba(185, 62, 78, 0.28), rgba(228, 145, 155, 0.18));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 105vh, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translate3d(35px, -12vh, 0) rotate(220deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       3D INTERACTIVE ENVELOPE (SAFARI / IOS / CHROME SAFE)
+       ========================================================================== */
+    .envelope-scene {
+      perspective: 1600px;
+      -webkit-perspective: 1600px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(92vw, 490px);
+      height: min(62vw, 325px);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      cursor: pointer;
+    }
+
+    .envelope-box:hover:not(.is-opened) {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    /* Back of Envelope */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #efe0d1 0%, #dfc9b4 100%);
+      box-shadow:
+        0 28px 55px -14px rgba(58, 34, 28, 0.28),
+        0 6px 18px rgba(58, 34, 28, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      z-index: 1;
+    }
+
+    /* Inner Letter Card Peeking Out */
+    .env-letter-peek {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 6%;
+      height: 86%;
+      background: #fcf8f2;
+      border-radius: 10px;
+      border: 1px solid rgba(198, 162, 94, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .envelope-box.is-opened .env-letter-peek {
+      transform: translateY(-56%);
+    }
+
+    /* Pocket Flaps (Left, Right, Bottom) */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f5e9dc 0%, #e5d1be 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .env-flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #f5e9dc 0%, #e3ceba 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #e8d3bf 0%, #f6ece2 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      filter: drop-shadow(0 -3px 6px rgba(58, 34, 28, 0.1));
+    }
+
+    /* Top Hinged 3D Flap */
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #f8efe6 0%, #e6d2be 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      -webkit-transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.05s linear 0.35s;
+      z-index: 5;
+      filter: drop-shadow(0 6px 12px rgba(58, 34, 28, 0.15));
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .envelope-box.is-opened .env-flap-top {
+      transform: rotateX(180deg);
+      -webkit-transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Tactile Crimson Wax Seal */
+    .wax-seal-btn {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 32% 28%, #ba384a 0%, #8b2232 58%, #58101b 100%);
+      box-shadow:
+        0 10px 22px rgba(72, 14, 24, 0.45),
+        inset 0 2px 5px rgba(255, 196, 204, 0.38),
+        inset 0 -4px 8px rgba(42, 6, 12, 0.6);
+      z-index: 6;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .wax-seal-btn::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(238, 198, 145, 0.48);
+      box-shadow: inset 0 1px 3px rgba(42, 6, 12, 0.55);
+    }
+
+    .envelope-box:hover .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-box.is-opened .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       MULTI-FOLD INVITATION & LETTER STATIONERY
+       ========================================================================== */
+    .letter-container {
+      perspective: 2000px;
+      -webkit-perspective: 2000px;
+    }
+
+    .stationery-card {
+      background-color: #fcf8f2;
+      background-image:
+        linear-gradient(to right, rgba(198, 162, 94, 0.07), transparent 10%, transparent 90%, rgba(198, 162, 94, 0.07)),
+        radial-gradient(rgba(110, 86, 68, 0.04) 1px, transparent 0);
+      background-size: 100% 100%, 18px 18px;
+      box-shadow:
+        0 28px 70px -15px rgba(43, 33, 31, 0.24),
+        0 6px 22px rgba(43, 33, 31, 0.08);
+      border: 1px solid rgba(198, 162, 94, 0.45);
+      transform-origin: top center;
+      animation: cardUnfoldIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardUnfoldIn {
+      0% {
+        opacity: 0;
+        transform: rotateX(-18deg) translateY(30px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateX(0deg) translateY(0) scale(1);
+      }
+    }
+
+    /* Paper Fold Crease Shadow */
+    @media (min-width: 768px) {
+      .vertical-crease {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 41.6667%;
+        width: 24px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          rgba(120, 95, 75, 0) 0%,
+          rgba(120, 95, 75, 0.075) 48%,
+          rgba(255, 255, 255, 0.7) 52%,
+          rgba(120, 95, 75, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 5;
+      }
+    }
+
+    /* Interactive Lower Keepsake Flap (Unfolds on Click) */
+    .keepsake-flap {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: rotateX(-25deg);
+      transform-origin: top center;
+      transition:
+        max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .keepsake-flap.is-unfolded {
+      max-height: 950px;
+      opacity: 1;
+      transform: rotateX(0deg);
+    }
+
+    /* Vintage Polaroid Frame */
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 13px 13px 34px 13px;
+      border-radius: 6px;
+      box-shadow:
+        0 14px 30px rgba(43, 33, 31, 0.15),
+        0 2px 8px rgba(43, 33, 31, 0.08);
+      border: 1px solid rgba(226, 212, 196, 0.85);
+      transform: rotate(-1.5deg);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .washi-strip {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 92px;
+      height: 22px;
+      background: rgba(198, 162, 94, 0.34);
+      border-left: 1px dashed rgba(165, 130, 62, 0.4);
+      border-right: 1px dashed rgba(165, 130, 62, 0.4);
+    }
+
+    /* ==========================================================================
+       3D INTERACTIVE MEMORY FLIP CARDS
+       ========================================================================== */
+    .flip-card {
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      height: 235px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 162, 94, 0.4);
+      box-shadow: 0 8px 20px rgba(43, 33, 31, 0.08);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: linear-gradient(145deg, #fffdf9 0%, #f5ebe0 100%);
+    }
+
+    /* ==========================================================================
+       FLOATING VINYL MUSIC PLAYER
+       ========================================================================== */
+    @keyframes spinVinyl {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl-disc {
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.is-spinning {
+      animation-play-state: running;
+    }
+
+    /* Floating Kiss / Heart Burst Animation */
+    @keyframes heartBurst {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--tx), var(--ty), 0) scale(1.35) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: heartBurst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Subtle Scrollbar */
+    .soft-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(198, 162, 94, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson/15 selection:text-crimson">
+  <!-- Ambient Floating Particles Layer -->
+  <div id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Hidden HTML5 Audio Element for Your Custom Song -->
+  <audio id="customAudioPlayer" preload="auto" loop></audio>
+
+  <!-- ========================================================================
+       FLOATING VINYL MUSIC WIDGET (TOP-RIGHT / RESPONSIVE)
+       ======================================================================== -->
+  <aside
+    aria-label="Anniversary Music Player"
+    class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-2.5 bg-parchment/90 backdrop-blur-md border border-gold/45 rounded-full pl-2 pr-3.5 py-1.5 shadow-lg max-w-[92vw]"
+  >
+    <!-- Spinning Vinyl Record Button -->
+    <button
+      id="vinylPlayPauseBtn"
+      type="button"
+      title="Play or Pause Music"
+      class="relative w-10 h-10 rounded-full bg-ink flex items-center justify-center shrink-0 shadow-md focus:outline-none group"
+    >
+      <div
+        id="vinylDisc"
+        class="vinyl-disc w-full h-full rounded-full flex items-center justify-center"
+        style="background: repeating-radial-gradient(#1f1a19 0, #1f1a19 2px, #342c2a 3px, #1f1a19 4px);"
+      >
+        <div class="w-4 h-4 rounded-full bg-crimson border border-gold flex items-center justify-center">
+          <div class="w-1 h-1 rounded-full bg-parchment"></div>
+        </div>
+      </div>
+      <!-- Subtle Play/Pause Badge -->
+      <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-parchment border border-gold/60 flex items-center justify-center text-crimson shadow-sm">
+        <svg id="iconPlaySmall" class="w-2.5 h-2.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg id="iconPauseSmall" class="w-2.5 h-2.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
+      </span>
+    </button>
+
+    <!-- Song Title & Artist -->
+    <div class="min-w-0 pr-1">
+      <p id="playerSongTitle" class="font-display font-semibold text-xs sm:text-sm text-ink truncate max-w-[140px] sm:max-w-[190px]">
+        Our Anniversary Melody
+      </p>
+      <p id="playerArtistName" class="font-serif italic text-[11px] text-ink/65 truncate max-w-[140px] sm:max-w-[190px]">
+        Tap wax seal to play
+      </p>
+    </div>
+
+    <!-- Mute / Unmute Toggle -->
+    <button
+      id="muteToggleBtn"
+      type="button"
+      title="Mute / Unmute"
+      class="p-1.5 rounded-full hover:bg-cream text-ink/75 hover:text-crimson transition-colors shrink-0"
+    >
+      <svg id="iconVolumeOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+      </svg>
+      <svg id="iconVolumeMuted" class="w-4 h-4 hidden text-crimson" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Subtle Bottom-Left Customize / Preview Mode Trigger -->
+  <button
+    id="openStudioBtn"
+    type="button"
+    title="Customize Photo, Letter & Song"
+    class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-40 flex items-center gap-1.5 bg-parchment/85 hover:bg-parchment text-ink/70 hover:text-crimson border border-gold/40 rounded-full px-3 py-1.5 text-xs font-serif shadow-md backdrop-blur-md transition-all"
+  >
+    <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+    <span>Customize</span>
+  </button>
+
+  <!-- ========================================================================
+       MAIN INTERACTIVE STAGE
+       ======================================================================== -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-20 sm:px-6">
+    <!-- STAGE 1: CLOSED WAX-SEALED 3D ENVELOPE -->
+    <section id="envelopeStage" class="flex flex-col items-center justify-center text-center">
+      <span class="font-display uppercase tracking-[0.28em] text-xs text-crimson/80 mb-3">
+        A Private Keepsake • Chapter IX
+      </span>
+
+      <div class="envelope-scene">
+        <div
+          id="envelopeBox"
+          role="button"
+          tabindex="0"
+          aria-label="Break wax seal and open anniversary envelope"
+          class="envelope-box select-none"
+        >
+          <!-- Envelope Back -->
+          <div class="env-back"></div>
+
+          <!-- Inner Card Peek -->
+          <div class="env-letter-peek">
+            <p class="font-script text-2xl sm:text-3xl text-crimson">Nine Years Together</p>
+            <div class="w-12 h-px bg-gold/60 mt-1"></div>
+          </div>
+
+          <!-- Front Pocket Flaps -->
+          <div class="env-pocket">
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+
+            <!-- Front Calligraphic Dedication -->
+          <div class="env-pocket">
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+
+            <!-- Front Calligraphic Dedication -->
+            <div class="absolute bottom-4 sm:bottom-6 inset-x-0 text-center z-10 px-4">
+              <p class="font-script text-2xl sm:text-3xl text-ink/90">
+                Ese &amp; Emy — 9 Years Together
+              </p>
+              <p id="envToLabel" class="font-serif italic text-xs sm:text-sm text-ink/65 mt-0.5">
+                2017 — 2026 • For My Beloved Love
+              </p>
+            </div>
+          </div>
+
+          <!-- Top Hinged Flap -->
+          <div class="env-flap-top"></div>
+
+          <!-- Interactive Wax Seal -->
+          <button
+            id="waxSealBtn"
+            type="button"
+            aria-label="Break Wax Seal"
+            class="wax-seal-btn"
+          >
+            <div class="flex flex-col items-center leading-none">
+              <span class="font-display font-semibold text-[10px] tracking-[0.2em] text-[#f7e4bc]/90 uppercase">
+                E &amp; E
+              </span>
+              <span class="font-display font-bold text-lg sm:text-xl tracking-widest text-[#f7e4bc] drop-shadow mt-0.5">
+                IX
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <p id="envelopePrompt" class="mt-8 font-serif italic text-sm sm:text-base text-ink/75 animate-pulse">
+        Tap the crimson wax seal to break it &amp; begin our song
+      </p>
+    </section>
+
+    <!-- STAGE 2: UNFOLDED MULTI-PANEL ANNIVERSARY INVITATION & LETTER -->
+    <section
+      id="letterStage"
+      class="letter-container hidden w-full max-w-5xl mx-auto"
+      aria-live="polite"
+    >
+      <article class="stationery-card rounded-2xl overflow-hidden">
+        <!-- Gold Embossed Border Frame -->
+        <div class="m-2.5 sm:m-4 border border-gold/40 rounded-xl relative">
+          <!-- Center Vertical Paper Crease on Desktop -->
+          <div class="vertical-crease" aria-hidden="true"></div>
+
+          <!-- UPPER FOLD: PHOTO PANEL + MAIN LOVE LETTER -->
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <!-- Left Panel: Framed Keepsake Photo -->
+            <div class="md:col-span-5 p-6 sm:p-8 lg:p-10 bg-cream/65 flex flex-col items-center justify-center text-center border-b md:border-b-0 border-gold/25">
+              <span class="font-display uppercase tracking-[0.24em] text-[11px] text-crimson/85 border-b border-gold/45 pb-1 mb-6">
+                Nine Years • 3,287 Days
+              </span>
+
+              <!-- Polaroid Photo Frame -->
+              <div
+                id="mainPolaroidTrigger"
+                role="button"
+                tabindex="0"
+                title="Click to enlarge photo"
+                class="polaroid-frame relative w-full max-w-[285px] sm:max-w-[305px] cursor-zoom-in group"
+              >
+                <div class="washi-strip" aria-hidden="true"></div>
+
+                <div class="aspect-[4/4.3] w-full overflow-hidden rounded-sm bg-cream relative">
+                  <img
+                    id="uiMainPhoto"
+                    src="./main.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x650/f5ece1/8b2232?text=Ese+%26+Emy+(main.jpg)';"
+                    alt="Ese and Emy — 9th Anniversary Keepsake"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-parchment/90 text-[10px] font-display uppercase tracking-wider text-ink/80 border border-gold/40 opacity-90 group-hover:opacity-100 transition-opacity">
+                    Tap to zoom
+                  </span>
+                </div>
+
+                <div class="pt-4 px-2">
+                  <p id="uiPhotoCaption" class="font-script text-2xl sm:text-3xl text-ink leading-snug">
+                    Nine years of loving you
+                  </p>
+                  <p id="uiAnniversaryDate" class="font-serif italic text-xs text-ink/60 mt-1">
+                    2017 — 2026 • Ese &amp; Emy
+                  </p>
+                </div>
+              </div>
+
+              <!-- Interactive Unfold Memories Prompt -->
+              <button
+                id="toggleMemoriesFlapBtn"
+                type="button"
+                class="mt-7 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-parchment hover:bg-crimson text-ink hover:text-white border border-gold/50 hover:border-crimson text-xs font-display uppercase tracking-wider font-semibold shadow-sm transition-all active:scale-95"
+              >
+                <span id="memoriesFlapBtnText">Unfold Our 3 Keepsake Memories</span>
+                <svg id="memoriesFlapChevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Right Panel: Heartfelt Love Letter -->
+            <div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-between">
+              <div>
+                <!-- Header -->
+                <div class="flex items-center justify-between border-b border-gold/30 pb-4 mb-6">
+                  <div>
+                    <p class="font-serif italic text-xs sm:text-sm text-ink/60">
+                      9th Anniversary Love Letter
+                    </p>
+                    <h1 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-0.5">
+                      Nine Years of Us
+                    </h1>
+                  </div>
+                  <div class="w-11 h-11 rounded-full border border-gold/55 bg-parchment flex items-center justify-center shrink-0 shadow-inner">
+                    <span class="font-display font-bold text-crimson text-base">IX</span>
+                  </div>
+                </div>
+
+                <!-- Salutation -->
+                <p id="uiGreeting" class="font-script text-3xl sm:text-4xl text-crimson mb-4">
+                  Hi, Love! ❤️
+                </p>
+
+                <!-- Letter Paragraphs -->
+                <div
+                  id="uiLetterParagraphs"
+                  class="soft-scroll font-serif text-base sm:text-[17px] leading-[1.85] text-ink/90 space-y-4 max-h-[410px] sm:max-h-[450px] overflow-y-auto pr-1.5"
+                >
+                  <!-- Rendered from CONFIG -->
+                </div>
+              </div>
+
+              <!-- Sign-off & Interactive Kiss / Seal Controls -->
+              <div class="mt-8 pt-5 border-t border-gold/30 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <p id="uiSignOff" class="font-serif italic text-sm sm:text-base text-ink/75">
+                    Forever and always yours,
+                  </p>
+                  <p id="uiSenderName" class="font-script text-3xl sm:text-4xl text-ink mt-1">
+                    Your Love, Ese ❤️
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <!-- Send a Kiss / Heart Burst Button -->
+                  <button
+                    id="sendKissBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-crimson hover:bg-crimsonDark text-white text-xs sm:text-sm font-serif shadow-md transition-all active:scale-95"
+                  >
+                    <span>Send a Kiss</span>
+                    <span aria-hidden="true">♥</span>
+                    <span id="kissCounterBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-white/20 text-[11px] font-sans">
+                      0
+                    </span>
+                  </button>
+
+                  <!-- Fold & Close Envelope Button -->
+                  <button
+                    id="foldCloseBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cream hover:bg-ink text-ink hover:text-parchment border border-gold/45 text-xs sm:text-sm font-serif transition-all active:scale-95"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                    <span>Fold Envelope</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOWER INTERACTIVE FOLD: 3 FLIPPABLE MEMORY CARDS -->
+          <div id="keepsakeFlap" class="keepsake-flap border-t border-gold/35 bg-cream/45">
+            <div class="p-6 sm:p-8 lg:p-10">
+              <div class="text-center mb-6">
+                <span class="font-display uppercase tracking-[0.22em] text-xs text-crimson">
+                  Chapters Along the Way
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-semibold text-ink mt-1">
+                  Tap Each Keepsake Card to Reveal the Note Behind It
+                </h2>
+              </div>
+
+              <div id="memoriesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <!-- 3 Flip Cards Rendered Dynamically from CONFIG.memories -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FULL-SCREEN PHOTO LIGHTBOX MODAL
+       ======================================================================== -->
+  <div
+    id="photoLightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/85 backdrop-blur-md p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="relative max-w-2xl w-full bg-parchment rounded-2xl p-3 sm:p-5 border border-gold/50 shadow-2xl flex flex-col items-center">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        aria-label="Close full photo"
+        class="absolute -top-3.5 -right-3.5 w-9 h-9 rounded-full bg-crimson hover:bg-crimsonDark text-white flex items-center justify-center shadow-lg transition-transform active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="w-full max-h-[68vh] overflow-hidden rounded-xl bg-cream flex items-center justify-center">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Full Memory View"
+          class="max-h-[68vh] w-auto object-contain rounded-lg"
+        />
+      </div>
+
+      <div class="mt-4 text-center px-2">
+        <p id="lightboxBadge" class="font-display uppercase tracking-[0.2em] text-[11px] text-crimson"></p>
+        <h3 id="lightboxTitle" class="font-display text-xl font-semibold text-ink mt-0.5"></h3>
+        <p id="lightboxCaption" class="font-serif italic text-xs sm:text-sm text-ink/80 mt-1.5 max-w-lg leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOMIZE / PREVIEW STUDIO MODAL (LOCAL TESTING & EXPORT)
+       ======================================================================== -->
+  <div
+    id="studioModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-sm p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="studioModalTitle"
+  >
+    <div class="bg-parchment border border-gold/50 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden my-6">
+      <div class="px-6 py-4 bg-cream border-b border-gold/35 flex items-center justify-between">
+        <div>
+          <h2 id="studioModalTitle" class="font-display text-xl font-semibold text-ink">
+            Personalize &amp; Preview Your Letter
+          </h2>
+          <p class="text-xs text-ink/65">
+            Test your own photo, MP3 song, and letter here, or edit <code>CONFIG</code> in <code>index.html</code> before pushing to GitHub.
+          </p>
+        </div>
+        <button
+          id="closeStudioBtn"
+          type="button"
+          class="p-2 rounded-full hover:bg-parchment text-ink/70 hover:text-crimson transition-colors"
+          aria-label="Close Customize Modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 max-h-[74vh] overflow-y-auto soft-scroll">
+        <!-- Custom Song Section -->
+        <div class="bg-white/80 p-4 rounded-xl border border-gold/30 space-y-2.5">
+          <p class="font-display font-semibold text-sm text-crimson uppercase tracking-wider">
+            1. Your Custom Song (MP3 / Audio)
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              id="editSongTitle"
+              type="text"
+              placeholder="Song Title"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+            <input
+              id="editArtistName"
+              type="text"
+              placeholder="Artist Name"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <label class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-crimson text-white text-xs font-medium hover:bg-crimsonDark cursor-pointer shrink-0">
+              <span>Upload Local MP3</span>
+              <input id="editAudioFile" type="file" accept="audio/*" class="hidden" />
+            </label>
+            <input
+              id="editMusicUrl"
+              type="text"
+              placeholder="Or audio path/URL (e.g. ./song.mp3)"
+              class="flex-1 px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+          </div>
+        </div>
+
+        <!-- Couple Photo Section -->
+        <div class="bg-white/80 p-4 rounded-xl border border-gold/30 space-y-2.5">
+          <p class="font-display font-semibold text-sm text-crimson uppercase tracking-wider">
+            2. Main Keepsake Photo
+          </p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <label class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink text-parchment text-xs font-medium hover:bg-crimson cursor-pointer shrink-0">
+              <span>Upload Photo</span>
+              <input id="editPhotoFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <input
+              id="editPhotoUrl"
+              type="text"
+              placeholder="Or image path/URL (e.g. ./main.jpg)"
+              class="flex-1 px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              id="editPhotoCaption"
+              type="text"
+              placeholder="Polaroid Caption"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+            <input
+              id="editAnniversaryDate"
+              type="text"
+              placeholder="Anniversary Date / Subtitle"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+          </div>
+        </div>
+
+        <!-- Letter Text Section -->
+        <div class="bg-white/80 p-4 rounded-xl border border-gold/30 space-y-2.5">
+          <p class="font-display font-semibold text-sm text-crimson uppercase tracking-wider">
+            3. Your Love Letter
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              id="editRecipientName"
+              type="text"
+              placeholder="Her Name (Envelope)"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+            <input
+              id="editGreeting"
+              type="text"
+              placeholder="Letter Greeting"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+          </div>
+          <textarea
+            id="editLetterBody"
+            rows="5"
+            placeholder="Write your paragraphs separated by a blank line..."
+            class="w-full px-3 py-2 text-xs font-serif leading-relaxed rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+          ></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              id="editSignOff"
+              type="text"
+              placeholder="Sign-off line"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+            <input
+              id="editSenderName"
+              type="text"
+              placeholder="Your Name / Signature"
+              class="px-3 py-2 text-xs rounded-lg border border-gold/40 bg-parchment focus:outline-none focus:border-crimson"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-6 py-3.5 bg-cream border-t border-gold/35 flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="resetConfigBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-lg text-xs font-medium text-ink/70 hover:text-crimson transition-colors"
+        >
+          Reset to Default
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="copyConfigBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-lg bg-parchment hover:bg-white text-ink border border-gold/50 text-xs font-medium transition-colors"
+          >
+            Copy CONFIG for GitHub
+          </button>
+          <button
+            id="saveStudioBtn"
+            type="button"
+            class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-medium shadow-sm transition-colors"
+          >
+            Apply &amp; Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT & EASY CUSTOMIZATION CONFIG
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     *  CUSTOMIZE YOUR 9TH ANNIVERSARY LETTER & SONG HERE BEFORE GITHUB PUSH!
+     * ========================================================================
+     *  1. Put your favorite MP3 file (e.g. "song.mp3") in the same GitHub folder
+     *     as this index.html file, and keep musicFile: "./song.mp3" (or paste
+     *     any direct MP3 URL). If no MP3 is found, a gentle built-in piano
+     *     music-box melody will play automatically so there is never an error!
+     *  2. Put your couple photo (e.g. "couple.jpg") in the same folder and set
+     *     mainPhotoUrl: "./couple.jpg" (or use a direct image link).
+     * ========================================================================
+     */
+    const CONFIG = {
+      // --- MUSIC SETTINGS ---
+      musicFile: "./song.mp3", // Place "song.mp3" in the same GitHub folder as index.html
+      songTitle: "Our 9th Anniversary Song",
+      artistName: "Ese & Emy • 2017 — 2026",
+
+      // --- NAMES & DATES ---
+      recipientName: "My Beloved Emy ❤️",
+      senderName: "Forever Yours, Ese",
+      anniversaryDate: "2017 — 2026 • 9 Years Together",
+
+      // --- MAIN COVER PHOTO (Engagement / Promise Ring by the water & pine trees) ---
+      mainPhotoUrl: "./main.jpg",
+      photoCaption: "Nine years of loving you",
+
+      // --- LOVE LETTER CONTENT ---
+      letterGreeting: "Hi, Love! ❤️",
+      letterParagraphs: [
+        "It's been 9 years since our first official anniversary back in 2017, and I will always be proud and grateful to say that I am blessed to have you in my life. I really miss you, Love, and honestly, I can't wait to be with you again. I miss your hugs, your kisses, and everything about being physically close to you. I find myself craving for your presence more and more each day.",
+        "I always include us in my prayers, nga tani, Lord, ihatag na sa aton next year ang opportunity nga maglapitanay na gid ta. Tani amo na ni ang time nga hindina ta mag-countdown kung san-o liwat magkita, that we can finally spend our days together.",
+        "Always remember, Love, nga my Love for you has always been genuine, and unconditional and I hope that you feel the same way too, hehe. You always been the partner I want to be with for the rest of my life. I can't imagine choosing anyone else because you are the woman I want to grow old with, build a future with, and spend forever with.",
+        "Para kay Ese and Emy. 😘",
+        "I really can't wait for the day nga ara na ko sa tupad mooo Loveeeee! No more distance, no more missing each other from afar, just us finally having the life we've been praying for.",
+        "I love you so, so, so, so much, my Love. Always remember that my heart is yours, today and always. ❤️"
+      ],
+      letterSignOff: "Forever and always yours,",
+
+      // --- 3 INTERACTIVE KEEPSAKE MEMORY FLIP-CARDS ---
+      memories: [
+        {
+          date: "2017",
+          title: "Our first year",
+          photo: "./2017.jpg",
+          note: "This photo was taken November-ish after we've been officially together. A simple picture, yet it holds a thousand words of love, happiness, and memories."
+        },
+        {
+          date: "2026 • 9 Years Strong",
+          title: "Growing side by side",
+          photo: "./growing.jpg",
+          note: "From high school days to the future we're building — every mile, every prayer, and every season has only made us stronger."
+        },
+        {
+          date: "Para kay Ese & Emy",
+          title: "Our future and prayers",
+          photo: "./future.jpg",
+          note: "Para kay Ese and Emy. ❤️ For the dreams we both hope to build, the future we constantly pray for, and the life we wish to share together. Above all, para kay Lord, who we trust to guide our hearts, bless our journey, and lead us toward the future He has planned for us."
+        }
+      ]
+    };
+
+    // ========================================================================
+    // STATE & STORAGE MANAGEMENT
+    // ========================================================================
+    const STORAGE_KEY = "anniversary_ix_ese_emy_v2";
+    let appData = loadSavedConfig();
+    let isEnvelopeOpen = false;
+    let isPlaying = false;
+    let isMuted = false;
+    let useFallbackSynth = false;
+    let synthInterval = null;
+    let audioCtx = null;
+    let kissCount = 0;
+
+    function loadSavedConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...CONFIG, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        // Ignore storage access restrictions
+      }
+      return JSON.parse(JSON.stringify(CONFIG));
+    }
+
+    function saveConfigToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        // Ignore quota limits if user uploaded a large local file
+      }
+    }
+
+    // ========================================================================
+    // DOM ELEMENTS
+    // ========================================================================
+    const envelopeStage = document.getElementById("envelopeStage");
+    const envelopeBox = document.getElementById("envelopeBox");
+    const waxSealBtn = document.getElementById("waxSealBtn");
+    const letterStage = document.getElementById("letterStage");
+    const foldCloseBtn = document.getElementById("foldCloseBtn");
+
+    const customAudio = document.getElementById("customAudioPlayer");
+    const vinylPlayPauseBtn = document.getElementById("vinylPlayPauseBtn");
+    const vinylDisc = document.getElementById("vinylDisc");
+    const iconPlaySmall = document.getElementById("iconPlaySmall");
+    const iconPauseSmall = document.getElementById("iconPauseSmall");
+    const muteToggleBtn = document.getElementById("muteToggleBtn");
+    const iconVolumeOn = document.getElementById("iconVolumeOn");
+    const iconVolumeMuted = document.getElementById("iconVolumeMuted");
+    const playerSongTitle = document.getElementById("playerSongTitle");
+    const playerArtistName = document.getElementById("playerArtistName");
+
+    const toggleMemoriesFlapBtn = document.getElementById("toggleMemoriesFlapBtn");
+    const memoriesFlap = document.getElementById("keepsakeFlap");
+    const memoriesFlapBtnText = document.getElementById("memoriesFlapBtnText");
+    const memoriesFlapChevron = document.getElementById("memoriesFlapChevron");
+    const sendKissBtn = document.getElementById("sendKissBtn");
+    const kissCounterBadge = document.getElementById("kissCounterBadge");
+
+    // ========================================================================
+    // RENDER CONTENT FROM CONFIG
+    // ========================================================================
+    function renderAllContent() {
+      document.getElementById("envToLabel").textContent = `To ${appData.recipientName}`;
+      document.getElementById("uiMainPhoto").src = appData.mainPhotoUrl;
+      document.getElementById("uiPhotoCaption").textContent = appData.photoCaption;
+      document.getElementById("uiAnniversaryDate").textContent = appData.anniversaryDate;
+      document.getElementById("uiGreeting").textContent = appData.letterGreeting;
+      document.getElementById("uiSignOff").textContent = appData.letterSignOff;
+      document.getElementById("uiSenderName").textContent = appData.senderName;
+
+      playerSongTitle.textContent = appData.songTitle;
+      playerArtistName.textContent = isPlaying ? appData.artistName : "Tap wax seal to play";
+
+      // Render paragraphs cleanly
+      const bodyEl = document.getElementById("uiLetterParagraphs");
+      bodyEl.innerHTML = "";
+      appData.letterParagraphs.forEach((text) => {
+        if (!text.trim()) return;
+        const p = document.createElement("p");
+        p.textContent = text;
+        bodyEl.appendChild(p);
+      });
+
+      // Render 3 interactive memory flip-cards
+      const grid = document.getElementById("memoriesGrid");
+      grid.innerHTML = "";
+      (appData.memories || []).forEach((mem, idx) => {
+        const imgSrc = mem.photo || mem.photoUrl || `./memory-${idx + 1}.jpg`;
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", `Flip memory card ${idx + 1}: ${mem.title}`);
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <!-- Front Face -->
+            <div class="flip-face bg-white flex flex-col">
+              <div class="h-40 w-full overflow-hidden bg-cream relative">
+                <img
+                  src="${imgSrc}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x350/f5ece1/8b2232?text=${encodeURIComponent(mem.title)}';"
+                  alt="${mem.title}"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-parchment/90 text-[10px] font-display uppercase tracking-wider text-crimson border border-gold/40">
+                  Tap to flip
+                </span>
+              </div>
+              <div class="p-3 text-center flex-1 flex flex-col justify-center">
+                <p class="font-serif italic text-[11px] text-ink/60">${mem.date}</p>
+                <h3 class="font-display font-semibold text-base text-ink">${mem.title}</h3>
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="flip-face flip-back p-4 flex flex-col items-center justify-between text-center">
+              <span class="font-display text-[11px] uppercase tracking-widest text-crimson">${mem.date} • ${mem.title}</span>
+              <p class="font-serif italic text-xs sm:text-[13px] leading-relaxed text-ink/90 overflow-y-auto soft-scroll my-1.5 px-1">
+                "${mem.note}"
+              </p>
+              <button
+                type="button"
+                class="view-full-photo-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-parchment hover:bg-crimson text-ink hover:text-white border border-gold/45 text-[10px] font-display uppercase tracking-wider transition-colors"
+              >
+                <span>View Full Photo</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        const toggleFlip = () => card.classList.toggle("is-flipped");
+        card.addEventListener("click", toggleFlip);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        const zoomBtn = card.querySelector(".view-full-photo-btn");
+        zoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(imgSrc, mem.date, mem.title, mem.note);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ========================================================================
+    // FULL-SCREEN PHOTO LIGHTBOX HANDLERS
+    // ========================================================================
+    const photoLightbox = document.getElementById("photoLightbox");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const mainPolaroidTrigger = document.getElementById("mainPolaroidTrigger");
+
+    function openLightbox(src, badge, title, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxBadge").textContent = badge;
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxCaption").textContent = caption;
+      photoLightbox.classList.remove("hidden");
+      photoLightbox.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      photoLightbox.classList.add("hidden");
+      photoLightbox.classList.remove("flex");
+    }
+
+    mainPolaroidTrigger.addEventListener("click", () => {
+      openLightbox(
+        appData.mainPhotoUrl,
+        appData.anniversaryDate,
+        "Ese & Emy — Nine Years Together",
+        appData.photoCaption
+      );
+    });
+
+    mainPolaroidTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(
+          appData.mainPhotoUrl,
+          appData.anniversaryDate,
+          "Ese & Emy — Nine Years Together",
+          appData.photoCaption
+        );
+      }
+    });
+
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+    photoLightbox.addEventListener("click", (e) => {
+      if (e.target === photoLightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !photoLightbox.classList.contains("hidden")) {
+        closeLightbox();
+      }
+    });
+
+    function startFallbackMusicBox() {
+      stopFallbackMusicBox();
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        // Romantic music-box arpeggio in F Major / D Minor (warm, gentle intervals)
+        const notes = [
+          261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63,
+          220.0, 261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 261.63,
+          174.61, 220.0, 261.63, 349.23, 440.0, 349.23, 261.63, 220.0,
+          196.0, 246.94, 293.66, 392.0, 493.88, 392.0, 293.66, 246.94
+        ];
+        let step = 0;
+
+        const playChime = () => {
+          if (!isPlaying || isMuted || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+          step++;
+        };
+
+        playChime();
+        synthInterval = setInterval(playChime, 560);
+      } catch (err) {
+        // Browser blocked audio context before gesture
+      }
+    }
+
+    function stopFallbackMusicBox() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function updatePlayerUI() {
+      if (isPlaying) {
+        vinylDisc.classList.add("is-spinning");
+        iconPlaySmall.classList.add("hidden");
+        iconPauseSmall.classList.remove("hidden");
+        playerArtistName.textContent = appData.artistName;
+      } else {
+        vinylDisc.classList.remove("is-spinning");
+        iconPlaySmall.classList.remove("hidden");
+        iconPauseSmall.classList.add("hidden");
+        playerArtistName.textContent = "Paused";
+      }
+
+      if (isMuted) {
+        iconVolumeOn.classList.add("hidden");
+        iconVolumeMuted.classList.remove("hidden");
+      } else {
+        iconVolumeOn.classList.remove("hidden");
+        iconVolumeMuted.classList.add("hidden");
+      }
+    }
+
+    async function playMusic() {
+      isPlaying = true;
+      updatePlayerUI();
+
+      if (useFallbackSynth) {
+        startFallbackMusicBox();
+        return;
+      }
+
+      try {
+        customAudio.muted = isMuted;
+        await customAudio.play();
+      } catch (err) {
+        // Fallback to gentle music-box chime if local MP3 isn't present yet
+        useFallbackSynth = true;
+        startFallbackMusicBox();
+      }
+    }
+
+    function pauseMusic() {
+      isPlaying = false;
+      updatePlayerUI();
+      customAudio.pause();
+      stopFallbackMusicBox();
+    }
+
+    vinylPlayPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    });
+
+    muteToggleBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      customAudio.muted = isMuted;
+      if (isMuted) {
+        stopFallbackMusicBox();
+      } else if (isPlaying && useFallbackSynth) {
+        startFallbackMusicBox();
+      }
+      updatePlayerUI();
+    });
+
+    // ========================================================================
+    // ENVELOPE UNSEAL, OPEN & FOLD BACK INTERACTIONS
+    // ========================================================================
+    function openEnvelopeSequence() {
+      if (isEnvelopeOpen) return;
+      isEnvelopeOpen = true;
+
+      // 1. Trigger music immediately on user click/tap
+      playMusic();
+
+      // 2. Break wax seal & unfold top flap + slide out inner card
+      envelopeBox.classList.add("is-opened");
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 14);
+
+      // 3. Transition smoothly into the full unfolded multi-panel letter
+      setTimeout(() => {
+        envelopeStage.style.opacity = "0";
+        envelopeStage.style.transform = "scale(0.95) translateY(-14px)";
+
+        setTimeout(() => {
+          envelopeStage.classList.add("hidden");
+          letterStage.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 420);
+      }, 950);
+    }
+
+    function foldAndCloseEnvelope() {
+      isEnvelopeOpen = false;
+      letterStage.classList.add("hidden");
+      envelopeStage.classList.remove("hidden");
+      envelopeStage.style.opacity = "1";
+      envelopeStage.style.transform = "scale(1) translateY(0)";
+
+      // Reset envelope flaps after frame paint
+      requestAnimationFrame(() => {
+        envelopeBox.classList.remove("is-opened");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    envelopeBox.addEventListener("click", openEnvelopeSequence);
+    waxSealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openEnvelopeSequence();
+    });
+    envelopeBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelopeSequence();
+      }
+    });
+
+    foldCloseBtn.addEventListener("click", foldAndCloseEnvelope);
+
+    // ========================================================================
+    // INTERACTIVE LOWER KEEPSAKE FLAP & HEART BURST REACTION
+    // ========================================================================
+    toggleMemoriesFlapBtn.addEventListener("click", () => {
+      const unfolded = memoriesFlap.classList.toggle("is-unfolded");
+      memoriesFlapBtnText.textContent = unfolded
+        ? "Fold Keepsake Memories"
+        : "Unfold Our 3 Keepsake Memories";
+      memoriesFlapChevron.style.transform = unfolded ? "rotate(180deg)" : "rotate(0deg)";
+
+      if (unfolded) {
+        setTimeout(() => {
+          memoriesFlap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 250);
+      }
+    });
+
+    function spawnHeartBurst(originX, originY, count = 12) {
+      const symbols = ["♥", "❤", "❥", "✦"];
+      const colors = ["#8b2232", "#c6a25e", "#b83b4d", "#d97b88"];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.fontSize = `${14 + Math.random() * 14}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 70 + Math.random() * 120;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 60}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 70}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1650);
+      }
+    }
+
+    sendKissBtn.addEventListener("click", (e) => {
+      kissCount++;
+      kissCounterBadge.textContent = kissCount;
+      const rect = sendKissBtn.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+    });
+
+    // ========================================================================
+    // AMBIENT FLOATING DUST MOTES & ROSE PETALS
+    // ========================================================================
+    function initAmbientParticles() {
+      const container = document.getElementById("ambientLayer");
+      const total = 22;
+      for (let i = 0; i < total; i++) {
+        const p = document.createElement("div");
+        const isPetal = i % 3 === 0;
+        p.className = `ambient-particle ${isPetal ? "petal" : "mote"}`;
+
+        const size = isPetal ? 10 + Math.random() * 10 : 5 + Math.random() * 7;
+        p.style.width = `${size}px`;
+        p.style.height = `${isPetal ? size * 0.65 : size}px`;
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.animationDuration = `${12 + Math.random() * 14}s`;
+        p.style.animationDelay = `${-Math.random() * 20}s`;
+
+        container.appendChild(p);
+      }
+    }
+
+    // ========================================================================
+    // CUSTOMIZE / PREVIEW STUDIO MODAL LOGIC
+    // ========================================================================
+    const studioModal = document.getElementById("studioModal");
+    const openStudioBtn = document.getElementById("openStudioBtn");
+    const closeStudioBtn = document.getElementById("closeStudioBtn");
+    const saveStudioBtn = document.getElementById("saveStudioBtn");
+    const resetConfigBtn = document.getElementById("resetConfigBtn");
+    const copyConfigBtn = document.getElementById("copyConfigBtn");
+
+    function populateStudioFields() {
+      document.getElementById("editSongTitle").value = appData.songTitle;
+      document.getElementById("editArtistName").value = appData.artistName;
+      document.getElementById("editMusicUrl").value = appData.musicFile.startsWith("blob:")
+        ? ""
+        : appData.musicFile;
+      document.getElementById("editPhotoUrl").value = appData.mainPhotoUrl.startsWith("data:")
+        ? ""
+        : appData.mainPhotoUrl;
+      document.getElementById("editPhotoCaption").value = appData.photoCaption;
+      document.getElementById("editAnniversaryDate").value = appData.anniversaryDate;
+      document.getElementById("editRecipientName").value = appData.recipientName;
+      document.getElementById("editGreeting").value = appData.letterGreeting;
+      document.getElementById("editLetterBody").value = appData.letterParagraphs.join("\n\n");
+      document.getElementById("editSignOff").value = appData.letterSignOff;
+      document.getElementById("editSenderName").value = appData.senderName;
+    }
+
+    openStudioBtn.addEventListener("click", () => {
+      populateStudioFields();
+      studioModal.classList.remove("hidden");
+      studioModal.classList.add("flex");
+    });
+
+    closeStudioBtn.addEventListener("click", () => {
+      studioModal.classList.add("hidden");
+      studioModal.classList.remove("flex");
+    });
+
+    // Local MP3 File Upload Preview
+    document.getElementById("editAudioFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      appData.musicFile = objectUrl;
+      if (!document.getElementById("editSongTitle").value.trim()) {
+        document.getElementById("editSongTitle").value = file.name.replace(/\.[^/.]+$/, "");
+      }
+      setupAudioSource(objectUrl);
+      if (isPlaying) playMusic();
+    });
+
+    // Local Photo File Upload Preview
+    document.getElementById("editPhotoFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        appData.mainPhotoUrl = ev.target.result;
+        document.getElementById("uiMainPhoto").src = appData.mainPhotoUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    saveStudioBtn.addEventListener("click", () => {
+      appData.songTitle = document.getElementById("editSongTitle").value.trim() || CONFIG.songTitle;
+      appData.artistName = document.getElementById("editArtistName").value.trim() || CONFIG.artistName;
+
+      const typedMusicUrl = document.getElementById("editMusicUrl").value.trim();
+      if (typedMusicUrl) {
+        appData.musicFile = typedMusicUrl;
+        setupAudioSource(typedMusicUrl);
+      }
+
+      const typedPhotoUrl = document.getElementById("editPhotoUrl").value.trim();
+      if (typedPhotoUrl) {
+        appData.mainPhotoUrl = typedPhotoUrl;
+      }
+
+      appData.photoCaption = document.getElementById("editPhotoCaption").value.trim() || CONFIG.photoCaption;
+      appData.anniversaryDate = document.getElementById("editAnniversaryDate").value.trim() || CONFIG.anniversaryDate;
+      appData.recipientName = document.getElementById("editRecipientName").value.trim() || CONFIG.recipientName;
+      appData.letterGreeting = document.getElementById("editGreeting").value.trim() || CONFIG.letterGreeting;
+      appData.letterSignOff = document.getElementById("editSignOff").value.trim() || CONFIG.letterSignOff;
+      appData.senderName = document.getElementById("editSenderName").value.trim() || CONFIG.senderName;
+
+      const rawBody = document.getElementById("editLetterBody").value.trim();
+      if (rawBody) {
+        appData.letterParagraphs = rawBody
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+      }
+
+      saveConfigToStorage();
+      renderAllContent();
+      studioModal.classList.add("hidden");
+      studioModal.classList.remove("flex");
+    });
+
+    resetConfigBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(CONFIG));
+      setupAudioSource(appData.musicFile);
+      populateStudioFields();
+      renderAllContent();
+    });
+
+    copyConfigBtn.addEventListener("click", () => {
+      const exportObj = {
+        ...appData,
+        musicFile: appData.musicFile.startsWith("blob:") ? "./song.mp3" : appData.musicFile,
+        mainPhotoUrl: appData.mainPhotoUrl.startsWith("data:") ? "./main.jpg" : appData.mainPhotoUrl,
+      };
+      const snippet = `const CONFIG = ${JSON.stringify(exportObj, null, 2)};`;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = snippet;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      tempArea.remove();
+
+      const origText = copyConfigBtn.textContent;
+      copyConfigBtn.textContent = "Copied CONFIG!";
+      setTimeout(() => {
+        copyConfigBtn.textContent = origText;
+      }, 2000);
+    });
+
+    // ========================================================================
+    // INITIALIZE ON LOAD
+    // ========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initAmbientParticles();
+      setupAudioSource(appData.musicFile);
+      renderAllContent();
+    });
+  </script>
+</body>
+</html>
